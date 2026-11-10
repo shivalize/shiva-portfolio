@@ -1,0 +1,6 @@
+{
+  "name": "Personal Designer Portfolio Hero",
+  "description": "An editorial, cinematic homepage hero for a multidisciplinary designer featuring moving landscape video, custom typography, word pull-up animation, and smooth scroll integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

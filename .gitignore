@@ -1,0 +1,28 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Original source assets and backups
+incoming-assets/
+
+# AI Studio development files
+.aistudio/
+
+# Operating system files
+.DS_Store
+Thumbs.db

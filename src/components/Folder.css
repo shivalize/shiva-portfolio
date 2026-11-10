@@ -1,0 +1,108 @@
+/* React Bits Folder - Upright Reference Style */
+.react-bits-folder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.folder-container-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.react-bits-folder:hover .folder-container-inner {
+  transform: translateY(-4px);
+}
+
+/* White Backing Sheet peeking out on the right vertical edge */
+.folder-white-sheet {
+  position: absolute;
+  top: 12px;
+  right: -8px;
+  width: 24px;
+  height: calc(100% - 16px);
+  background-color: #ffffff;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.react-bits-folder:hover .folder-white-sheet {
+  transform: translateX(3px);
+}
+
+/* Solid Blue Folder Main Body */
+.folder-main-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px 12px 20px 4px;
+  box-shadow: 
+    0 16px 36px -6px rgba(0, 0, 0, 0.55),
+    0 4px 14px rgba(11, 107, 251, 0.35);
+  z-index: 2;
+  overflow: visible;
+}
+
+/* Top Tab - Rounded shape matching reference */
+.folder-tab-top {
+  position: absolute;
+  top: -22px;
+  right: 28%;
+  height: 23px;
+  padding: 0 16px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+
+/* Smooth shoulder curves for tab */
+.folder-tab-top::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -8px;
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  border-bottom-right-radius: 8px;
+  box-shadow: 4px 4px 0 0 #0B6BFB;
+}
+
+.folder-tab-top::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -8px;
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  border-bottom-left-radius: 8px;
+  box-shadow: -4px 4px 0 0 #0B6BFB;
+}
+
+/* Front Cover - Flat, upright, completely closed */
+.folder-front-cover-flat {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 12px 20px 4px;
+  box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.4);
+  z-index: 3;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+/* Opening animation when clicked */
+.react-bits-folder.is-open .folder-front-cover-flat {
+  transform: perspective(800px) rotateX(-55deg);
+  transform-origin: bottom center;
+}
