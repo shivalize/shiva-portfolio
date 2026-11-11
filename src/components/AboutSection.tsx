@@ -46,7 +46,7 @@ export const AboutSection: React.FC = () => {
   return (
     <section id="about" className="relative w-full bg-transparent text-[#E1E0CC] overflow-hidden p-0">
       {/* Full-bleed Container for the physical collage workspace */}
-      <div className="relative w-full min-h-[920px] sm:min-h-[880px] md:min-h-[850px] lg:min-h-[900px] overflow-hidden bg-zinc-950">
+      <div className="relative w-full min-h-[1480px] sm:min-h-[1350px] md:min-h-[850px] lg:min-h-[900px] overflow-hidden bg-zinc-950">
         
         {/* ==========================================
             LAYER 1 — BACKGROUND (Lowest: z-0)
@@ -74,7 +74,7 @@ export const AboutSection: React.FC = () => {
             LAYER 3 — COBALT BLUE FOLDER (React Bits Toolkit)
             Placed in exact same footprint on teal lockers
            ========================================== */}
-        <div className="about-layer-folder absolute z-10 left-[3%] top-[65px] sm:left-[5%] sm:top-[75px] md:left-[6%] md:top-[90px] lg:left-[8%] lg:top-[100px] w-[270px] sm:w-[300px] md:w-[330px] h-[180px] sm:h-[195px] md:h-[210px] transform -rotate-3 transition-transform duration-300 hover:-rotate-1 hover:scale-[1.02]">
+        <div className="about-layer-folder absolute z-10 left-1/2 -translate-x-1/2 top-[340px] sm:left-[5%] sm:translate-x-0 sm:top-[75px] md:left-[6%] md:top-[90px] lg:left-[8%] lg:top-[100px] w-[240px] sm:w-[280px] md:w-[330px] h-[160px] sm:h-[185px] md:h-[210px] transform -rotate-3 transition-transform duration-300 hover:-rotate-1 hover:scale-[1.02]">
           <Folder
             label="tools"
             color="#0B6BFB"
@@ -87,7 +87,7 @@ export const AboutSection: React.FC = () => {
         {/* ==========================================
             LAYER 5 — PORTRAIT (Interactive Stacked Photo Swap)
            ========================================== */}
-        <div className="about-layer-portrait absolute z-10 right-[3%] top-[55px] sm:right-[5%] sm:top-[65px] md:right-[8%] md:top-[80px] lg:right-[10%] lg:top-[90px] w-[300px] transition-transform duration-300 hover:scale-[1.02]">
+        <div className="about-layer-portrait absolute z-10 left-1/2 -translate-x-1/2 top-[38px] sm:left-auto sm:translate-x-0 sm:right-[5%] sm:top-[65px] md:right-[8%] md:top-[80px] lg:right-[10%] lg:top-[90px] w-[260px] sm:w-[280px] md:w-[300px] transition-transform duration-300 hover:scale-[1.02]">
           <div
             onClick={() => setIsPortraitFlipped(!isPortraitFlipped)}
             onKeyDown={(e) => {
@@ -118,10 +118,8 @@ export const AboutSection: React.FC = () => {
               <img
                 src="/assets/aistudio/my_portrait_64204d30.jpg"
                 alt="Shiva M portrait artwork"
-                className="block object-contain filter contrast-[1.03]"
+                className="block object-contain filter contrast-[1.03] w-[260px] h-[280px] sm:w-[280px] sm:h-[300px] md:w-[300px] md:h-[320px]"
                 style={{
-                  width: "300px",
-                  height: "320px",
                   paddingTop: "0px",
                   paddingBottom: "0px",
                   paddingLeft: "10px",
@@ -168,13 +166,12 @@ export const AboutSection: React.FC = () => {
         {/* ==========================================
             LAYER 4 — MAIN BIOGRAPHY PAPER SHEET
            ========================================== */}
-        <div className="about-layer-main-bio absolute z-15 left-[50%] -translate-x-[50%] top-[330px] sm:top-[300px] md:top-[80px] md:left-[43%] lg:top-[90px] lg:left-[45%] w-[92%] sm:w-[440px] md:w-[470px] lg:w-[510px]">
+        <div className="about-layer-main-bio absolute z-15 left-[50%] -translate-x-[50%] top-[530px] sm:top-[300px] md:top-[80px] md:left-[43%] lg:top-[90px] lg:left-[45%] w-[calc(100%-28px)] max-w-[420px] sm:w-[440px] md:w-[510px]">
           <motion.div
             whileHover={{ scale: 1.015, rotate: 3 }}
             whileTap={{ scale: 0.985 }}
             onClick={() => setActiveModal("bio")}
-            className="relative shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-6 sm:p-7 md:p-8 bg-[#FAF8F5] rounded-sm border border-zinc-300/80 transform rotate-[4deg] cursor-pointer group transition-shadow duration-300"
-            style={{ width: '510px', height: '561.688px', marginRight: '0px', marginBottom: '0px', marginLeft: '51px', marginTop: '8px' }}
+            className="relative shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-5 sm:p-7 md:p-8 bg-[#FAF8F5] rounded-sm border border-zinc-300/80 transform rotate-[1.5deg] md:rotate-[4deg] cursor-pointer group transition-shadow duration-300 w-full md:w-[510px] md:min-h-[561px] md:ml-[51px] md:mt-[8px]"
             role="button"
             tabIndex={0}
             onKeyDown={(e) => e.key === "Enter" && setActiveModal("bio")}
@@ -213,7 +210,7 @@ export const AboutSection: React.FC = () => {
             </div>
 
             {/* Biography Text */}
-            <div className="font-mono text-zinc-900 text-xs sm:text-sm leading-relaxed space-y-4">
+            <div className="font-mono text-zinc-900 text-xs sm:text-sm leading-relaxed space-y-3.5 sm:space-y-4">
               <p>
                 I'm a <span className="text-[#E53935] font-bold">visual and UI/UX designer</span> with a background in Computer Applications (BCA), drawn to the intersection of <span className="text-[#E53935] font-bold">design, technology and visual storytelling</span>.
               </p>
@@ -229,7 +226,7 @@ export const AboutSection: React.FC = () => {
             </div>
 
             {/* Resume Download Element */}
-            <div className="mt-3.5 p-3 bg-white rounded border border-zinc-200/90 shadow-sm flex items-center justify-between gap-3 group/resume">
+            <div className="mt-3.5 p-3 bg-white rounded border border-zinc-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 group/resume">
               <div className="flex items-start gap-2.5">
                 <div className="w-7 h-7 rounded bg-[#E53935]/10 flex items-center justify-center text-[#E53935] shrink-0 mt-0.5">
                   <FileText className="w-3.5 h-3.5" />
@@ -246,7 +243,7 @@ export const AboutSection: React.FC = () => {
                   </p>
                 </div>
               </div>
-              <div className="flex flex-col items-end shrink-0 gap-1">
+              <div className="flex flex-col items-start sm:items-end shrink-0 gap-1 pt-1 sm:pt-0 border-t sm:border-t-0 border-zinc-100">
                 <a
                   href="/assets/aistudio/Shiva_M_UX_UI_Designer_Resume_Updated_5bbc9149.pdf"
                   target="_blank"
@@ -272,8 +269,8 @@ export const AboutSection: React.FC = () => {
         {/* ==========================================
             LAYER 7 — DESIGN NOTES & CONTACT SHEET (Static Presentation Card)
            ========================================== */}
-        <div className="about-layer-design-notes absolute z-10 left-[3%] bottom-[65px] sm:left-[5%] sm:bottom-[75px] md:left-[5%] md:bottom-[80px] lg:left-[6%] lg:bottom-[85px] w-[255px] sm:w-[285px] md:w-[315px]">
-          <div style={{ marginLeft: '0px', marginTop: '0px', marginBottom: '88px' }} className="relative bg-[#F5F2EA] p-4 sm:p-5 shadow-xl border border-zinc-300 transform -rotate-1 rounded-sm">
+        <div className="about-layer-design-notes absolute z-10 left-1/2 -translate-x-1/2 top-[1150px] sm:top-auto sm:left-[5%] sm:translate-x-0 sm:bottom-[75px] md:left-[5%] md:bottom-[80px] lg:left-[6%] lg:bottom-[85px] w-[calc(100%-28px)] max-w-[360px] sm:w-[285px] md:w-[315px]">
+          <div className="relative bg-[#F5F2EA] p-4 sm:p-5 shadow-xl border border-zinc-300 transform -rotate-1 rounded-sm mb-0 md:mb-[88px]">
             <div className="flex items-center justify-between border-b border-zinc-300 pb-2 mb-2.5 font-mono text-[10px] text-zinc-500 uppercase">
               <span className="font-bold text-zinc-800">DESIGN NOTES</span>
               <span>CREATIVE PROCESS</span>

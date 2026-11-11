@@ -117,11 +117,30 @@ export default function App() {
       if (sectionId === "hero" || sectionId === "") {
         if (lenis) lenis.scrollTo(0, { duration: 1.2 });
         else window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (sectionId === "about") {
+        const el = document.getElementById("about");
+        if (el) {
+          if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.2 });
+          else window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset, behavior: "smooth" });
+        }
       } else {
+        (window as any).__suppressHeroAboutTransition = true;
         const el = document.getElementById(sectionId);
         if (el) {
-          if (lenis) lenis.scrollTo(el, { offset: -80, duration: 1.2 });
-          else window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 80, behavior: "smooth" });
+          if (lenis) {
+            lenis.scrollTo(el, {
+              offset: 0,
+              duration: 1.2,
+              onComplete: () => {
+                (window as any).__suppressHeroAboutTransition = false;
+              },
+            });
+          } else {
+            window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset, behavior: "smooth" });
+            setTimeout(() => {
+              (window as any).__suppressHeroAboutTransition = false;
+            }, 1200);
+          }
         }
       }
       try { ScrollTrigger.refresh(); } catch {}

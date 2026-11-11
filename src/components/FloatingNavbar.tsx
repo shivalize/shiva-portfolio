@@ -99,33 +99,167 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
     };
   }, [updateActiveSection, isExhibitionPage]);
 
-  const scrollToTarget = (targetId: string | null) => {
+  const handleAboutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (isExhibitionPage && onNavigateToSection) {
+      onNavigateToSection("about");
+      return;
+    }
+
     if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
     isClickingRef.current = true;
-    setActiveSection(targetId);
+    setActiveSection("about");
 
-    const lenis = (window as any).lenis;
+    const scrollY = window.scrollY;
+    const isAtHero = scrollY < window.innerHeight * 0.5;
 
-    if (!targetId || targetId === "hero") {
-      const heroElement = document.getElementById("hero");
-      if (lenis) {
-        lenis.scrollTo(heroElement || 0, { offset: 0, duration: 1.2 });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+    // When on Hero, invoke the golden cloud transition into About
+    if (isAtHero && typeof (window as any).runHeroAboutTransition === "function") {
+      (window as any).runHeroAboutTransition();
     } else {
-      const targetElement = document.getElementById(targetId);
-      if (targetElement) {
+      // If already below About, scroll smoothly back up to About without clouds
+      (window as any).__suppressHeroAboutTransition = true;
+      const aboutEl = document.getElementById("about");
+      const lenis = (window as any).lenis;
+      if (aboutEl) {
         if (lenis) {
-          lenis.scrollTo(targetElement, { offset: -80, duration: 1.2 });
-        } else {
-          const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
-          window.scrollTo({
-            top: elementPosition - 80,
-            behavior: "smooth",
+          lenis.scrollTo(aboutEl, {
+            offset: 0,
+            duration: 1.2,
+            onComplete: () => {
+              (window as any).__suppressHeroAboutTransition = false;
+            },
           });
+        } else {
+          aboutEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          setTimeout(() => {
+            (window as any).__suppressHeroAboutTransition = false;
+          }, 1200);
         }
       }
+    }
+
+    clickTimeoutRef.current = setTimeout(() => {
+      isClickingRef.current = false;
+      updateActiveSection();
+    }, 1400);
+  };
+
+  const handleWorkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (isExhibitionPage && onNavigateToSection) {
+      onNavigateToSection("work");
+      return;
+    }
+
+    if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+    isClickingRef.current = true;
+    setActiveSection("work");
+
+    // Suppress Hero-to-About cloud transition during direct navigation to Work
+    (window as any).__suppressHeroAboutTransition = true;
+
+    const workEl = document.getElementById("work");
+    const lenis = (window as any).lenis;
+
+    if (workEl) {
+      if (lenis) {
+        lenis.scrollTo(workEl, {
+          offset: 0,
+          duration: 1.2,
+          onComplete: () => {
+            (window as any).__suppressHeroAboutTransition = false;
+          },
+        });
+      } else {
+        workEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => {
+          (window as any).__suppressHeroAboutTransition = false;
+        }, 1200);
+      }
+    }
+
+    clickTimeoutRef.current = setTimeout(() => {
+      (window as any).__suppressHeroAboutTransition = false;
+      isClickingRef.current = false;
+      updateActiveSection();
+    }, 1400);
+  };
+
+  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (isExhibitionPage && onNavigateToSection) {
+      onNavigateToSection("contact");
+      return;
+    }
+
+    if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+    isClickingRef.current = true;
+    setActiveSection("contact");
+
+    // Suppress Hero-to-About cloud transition during direct navigation to Contact
+    (window as any).__suppressHeroAboutTransition = true;
+
+    const contactEl = document.getElementById("contact");
+    const lenis = (window as any).lenis;
+
+    if (contactEl) {
+      if (lenis) {
+        lenis.scrollTo(contactEl, {
+          offset: 0,
+          duration: 1.4,
+          onComplete: () => {
+            (window as any).__suppressHeroAboutTransition = false;
+          },
+        });
+      } else {
+        contactEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => {
+          (window as any).__suppressHeroAboutTransition = false;
+        }, 1400);
+      }
+    }
+
+    clickTimeoutRef.current = setTimeout(() => {
+      (window as any).__suppressHeroAboutTransition = false;
+      isClickingRef.current = false;
+      updateActiveSection();
+    }, 1600);
+  };
+
+  const handleGraphicDesignClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (onNavigateToExhibition) {
+      onNavigateToExhibition();
+    }
+  };
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (isExhibitionPage && onNavigateToSection) {
+      onNavigateToSection("hero");
+      return;
+    }
+
+    if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+    isClickingRef.current = true;
+    setActiveSection(null);
+
+    const lenis = (window as any).lenis;
+    const heroElement = document.getElementById("hero");
+    if (lenis) {
+      lenis.scrollTo(heroElement || 0, { offset: 0, duration: 1.2 });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     clickTimeoutRef.current = setTimeout(() => {
@@ -134,27 +268,18 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
     }, 1200);
   };
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
-    if (id === "graphic-design") {
-      if (onNavigateToExhibition) {
-        onNavigateToExhibition();
-      }
-    } else {
-      if (isExhibitionPage && onNavigateToSection) {
-        onNavigateToSection(id);
-      } else {
-        scrollToTarget(id);
-      }
-    }
-  };
-
-  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    if (isExhibitionPage && onNavigateToSection) {
-      onNavigateToSection("hero");
-    } else {
-      scrollToTarget(null);
+  const getNavClickHandler = (id: string) => {
+    switch (id) {
+      case "about":
+        return handleAboutClick;
+      case "work":
+        return handleWorkClick;
+      case "contact":
+        return handleContactClick;
+      case "graphic-design":
+        return handleGraphicDesignClick;
+      default:
+        return handleAboutClick;
     }
   };
 
@@ -200,7 +325,7 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
               <a
                 key={item.id}
                 href={item.id === "graphic-design" ? "/graphic-design" : `#${item.id}`}
-                onClick={(e) => handleNavClick(e, item.id)}
+                onClick={getNavClickHandler(item.id)}
                 className="px-2 sm:px-3 py-1 text-xs sm:text-sm font-medium tracking-wide transition-colors duration-200 whitespace-nowrap cursor-pointer rounded-full focus:outline-none focus-visible:ring-1 focus-visible:ring-[#E04444]"
                 style={{
                   color: isActive ? "#E04444" : "#F1EEE5",

@@ -42,6 +42,7 @@ export const HeroAboutCloudTransition: React.FC = () => {
     if (aboutPreview) gsap.set(aboutPreview, { opacity: 0 });
 
     const runTransition = () => {
+      hasTransitioned.current = true;
       const lenis = (window as any).lenis;
       if (lenis) lenis.stop();
 
@@ -108,18 +109,42 @@ export const HeroAboutCloudTransition: React.FC = () => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !hasTransitioned.current) {
+        // If direct navigation to Work, Contact or other section is in progress, suppress cloud transition
+        if ((window as any).__suppressHeroAboutTransition) {
+          hasTransitioned.current = true;
+          return;
+        }
+
+        // Only trigger the cloud transition when entering About from above (from Hero)
+        const isComingFromAbove = window.scrollY < aboutEl.offsetTop + 100;
+
+        if (entry.isIntersecting && !hasTransitioned.current && isComingFromAbove) {
           hasTransitioned.current = true;
           runTransition();
         } else if (!entry.isIntersecting) {
+          // Reset only when visitor has scrolled all the way back up to the Hero section
+          if (window.scrollY < aboutEl.offsetTop * 0.5) {
             hasTransitioned.current = false;
+          }
         }
       },
       { threshold: 0.1 }
     );
     observer.observe(aboutEl);
 
-    return () => observer.disconnect();
+    // Expose programmatic trigger exclusively for About navigation from Hero
+    (window as any).runHeroAboutTransition = () => {
+      if ((window as any).__suppressHeroAboutTransition) return;
+      if (!hasTransitioned.current) {
+        hasTransitioned.current = true;
+        runTransition();
+      }
+    };
+
+    return () => {
+      observer.disconnect();
+      delete (window as any).runHeroAboutTransition;
+    };
   }, []);
 
   return (

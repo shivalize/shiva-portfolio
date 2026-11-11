@@ -143,10 +143,14 @@ export const UiUxDesignSection: React.FC = () => {
         const isMobile = window.innerWidth < 640;
         return {
           top0: 0,
-          top1: isMobile ? 20 : 36,
-          top2: isMobile ? 40 : 72,
+          top1: isMobile ? 22 : 36,
+          top2: isMobile ? 44 : 72,
         };
       };
+
+      const isMobile = window.innerWidth < 640;
+      const scaleStep1 = isMobile ? 0.96 : 0.94;
+      const scaleStep2 = isMobile ? 0.92 : 0.88;
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -271,7 +275,7 @@ export const UiUxDesignSection: React.FC = () => {
         tl.to(
           card0,
           {
-            scale: 0.94,
+            scale: scaleStep1,
             filter: "brightness(0.92)",
             duration: 0.28,
             ease: "none",
@@ -307,7 +311,7 @@ export const UiUxDesignSection: React.FC = () => {
         tl.to(
           card1,
           {
-            scale: 0.94,
+            scale: scaleStep1,
             filter: "brightness(0.92)",
             duration: 0.28,
             ease: "none",
@@ -320,7 +324,7 @@ export const UiUxDesignSection: React.FC = () => {
         tl.to(
           card0,
           {
-            scale: 0.88,
+            scale: scaleStep2,
             filter: "brightness(0.85)",
             duration: 0.28,
             ease: "none",
@@ -404,12 +408,12 @@ export const UiUxDesignSection: React.FC = () => {
       </div>
 
       {/* FULL VIEWPORT CONTAINER */}
-      <div className="relative w-full h-full flex flex-col justify-start p-3 sm:p-6 md:p-8 z-10 overflow-hidden">
+      <div className="relative w-full h-full flex flex-col justify-start p-2.5 sm:p-6 md:p-8 z-10 overflow-hidden">
         {/* ========================================================
             RESPONSIVE RED HEADING & SEPARATING CORNERS (Protected Header Zone)
             "UI / UX" on left, "DESIGN" on right in portfolio RED (#D93632).
            ======================================================== */}
-        <div className="relative z-40 w-full pt-4 sm:pt-6 pb-2 flex items-center justify-center gap-3 sm:gap-4 md:gap-6 px-4 sm:px-8 md:px-12 shrink-0">
+        <div className="relative z-40 w-full pt-3 sm:pt-6 pb-1 sm:pb-2 flex items-center justify-center gap-2.5 sm:gap-4 md:gap-6 px-3 sm:px-8 md:px-12 shrink-0">
           {/* STICKERS FRAMING THE HEADING (Desktop only) */}
           <div className="absolute left-2 sm:left-4 md:left-8 lg:left-12 xl:left-20 top-1/2 -translate-y-1/2 hidden sm:block pointer-events-auto" title="Figma 3D Holographic Sticker">
             <FigmaSticker 
@@ -451,19 +455,19 @@ export const UiUxDesignSection: React.FC = () => {
         </div>
 
         {/* Mobile Stickers (Repositioned for vertical flow) */}
-        <div className="flex sm:hidden w-full items-center justify-between px-8 mt-2 mb-4 z-40">
-          <FigmaSticker className="w-28 h-28" />
-          <StitchSticker className="w-28 h-28" />
+        <div className="flex sm:hidden w-full items-center justify-between px-5 mt-0.5 mb-1.5 z-40 shrink-0">
+          <FigmaSticker className="w-10 h-10 xs:w-12 xs:h-12" />
+          <StitchSticker className="w-10 h-10 xs:w-12 xs:h-12" />
         </div>
 
         {/* ========================================================
             CARD STACK SHOWCASE
             Layered stacking animation linked to scroll progress
            ======================================================== */}
-        <div className="relative w-full max-w-3xl lg:max-w-4xl mx-auto flex-1 z-20 flex items-center justify-center overflow-visible">
+        <div className="relative w-full max-w-3xl lg:max-w-4xl mx-auto flex-1 z-20 flex items-center justify-center overflow-visible px-1 sm:px-0">
           <div
             ref={projectsContainerRef}
-            className="relative w-full max-w-3xl lg:max-w-4xl h-[440px] sm:h-[320px] md:h-[330px] lg:h-[340px]"
+            className="relative w-full max-w-3xl lg:max-w-4xl h-[330px] sm:h-[320px] md:h-[330px] lg:h-[340px]"
           >
             {UI_UX_PROJECTS.map((project, idx) => (
               <div
@@ -472,7 +476,7 @@ export const UiUxDesignSection: React.FC = () => {
                   projectRowRefs.current[idx] = el;
                 }}
                 onClick={() => setActiveModalProject(project)}
-                className="group absolute top-0 left-0 w-full will-change-transform flex flex-col md:flex-row items-stretch gap-3 sm:gap-5 md:gap-6 p-3.5 sm:p-5 pl-16 sm:pl-20 md:pl-24 bg-[#F9F8F3] hover:bg-[#FFFFFF] border border-[#D4CFC3]/80 hover:border-[#D93632]/50 rounded-lg shadow-[0_12px_36px_rgba(0,0,0,0.10),0_2px_6px_rgba(0,0,0,0.06)] hover:shadow-[0_18px_44px_rgba(0,0,0,0.15)] transition-colors duration-300 cursor-pointer"
+                className="group absolute top-0 left-0 w-full will-change-transform flex flex-col md:flex-row items-stretch gap-2.5 sm:gap-5 md:gap-6 p-2.5 sm:p-5 md:pl-24 bg-[#F9F8F3] hover:bg-[#FFFFFF] border border-[#D4CFC3]/80 hover:border-[#D93632]/50 rounded-lg shadow-[0_12px_36px_rgba(0,0,0,0.10),0_2px_6px_rgba(0,0,0,0.06)] hover:shadow-[0_18px_44px_rgba(0,0,0,0.15)] transition-colors duration-300 cursor-pointer"
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => e.key === "Enter" && setActiveModalProject(project)}
@@ -486,7 +490,7 @@ export const UiUxDesignSection: React.FC = () => {
                     ref={(el) => {
                       markerRefs.current[idx] = el;
                     }}
-                    className="absolute left-3.5 sm:left-4 md:left-5 top-3 sm:top-3.5 z-20 flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-sm bg-[#D93632] text-white font-mono font-bold text-xs tracking-wider shadow-md select-none border border-white/40"
+                    className="absolute left-2.5 sm:left-4 md:left-5 top-2 sm:top-3 md:top-3.5 z-20 flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-sm bg-[#D93632] text-white font-mono font-bold text-[10px] sm:text-xs tracking-wider shadow-md select-none border border-white/40"
                   >
                     {project.number}
                   </div>
@@ -494,7 +498,7 @@ export const UiUxDesignSection: React.FC = () => {
                   {/* PROJECT VISUAL PLACEHOLDER CONTAINER (Left column on desktop) */}
                   <div className="w-full md:w-[46%] lg:w-[48%] shrink-0">
                     <div
-                      className={`relative w-full ${project.aspectRatio} max-h-[160px] sm:max-h-[180px] md:max-h-[200px] bg-[#EFECE4] border border-[#D4CFC3] rounded-sm overflow-hidden flex flex-col items-center justify-center p-3 text-center group-hover:border-[#D93632]/40 transition-colors duration-300`}
+                      className={`relative w-full ${project.aspectRatio} max-h-[110px] xs:max-h-[125px] sm:max-h-[180px] md:max-h-[200px] bg-[#EFECE4] border border-[#D4CFC3] rounded-sm overflow-hidden flex flex-col items-center justify-center p-2 sm:p-3 text-center group-hover:border-[#D93632]/40 transition-colors duration-300`}
                     >
                       {project.id === "verde" ? (
                         <div className="absolute inset-0 w-full h-full bg-[#EFECE4] overflow-hidden flex items-center justify-center">
@@ -564,24 +568,24 @@ export const UiUxDesignSection: React.FC = () => {
                   <div className={`w-full md:w-[54%] lg:w-[52%] flex flex-col justify-between py-0.5 ${project.id === 'foodela' ? 'items-center text-center' : ''}`}>
                     <div className={`${project.id === 'foodela' ? 'items-center' : ''}`}>
                       {/* Category Label */}
-                      <div className={`flex items-center gap-2 mb-1 text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider text-[#D93632] uppercase ${project.id === 'foodela' ? 'justify-center' : ''}`}>
+                      <div className={`flex items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1 text-[9px] sm:text-[11px] font-mono font-semibold tracking-wider text-[#D93632] uppercase ${project.id === 'foodela' ? 'justify-center' : ''}`}>
                         <span>{project.category}</span>
                       </div>
 
                       {/* Project Title */}
-                      <h3 className="font-display font-bold text-base sm:text-lg md:text-xl text-[#121212] group-hover:text-[#D93632] transition-colors duration-300 leading-snug mb-1">
+                      <h3 className="font-display font-bold text-[13px] xs:text-sm sm:text-lg md:text-xl text-[#121212] group-hover:text-[#D93632] transition-colors duration-300 leading-tight sm:leading-snug mb-0.5 sm:mb-1 line-clamp-1 sm:line-clamp-2">
                         {project.title}
                       </h3>
 
                       {/* Short Description */}
-                      <p className="text-xs text-zinc-600 leading-relaxed line-clamp-2 sm:line-clamp-3 mb-2.5">
+                      <p className="text-[10px] xs:text-[11px] sm:text-xs text-zinc-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-3 mb-1 sm:mb-2.5">
                         {project.description}
                       </p>
                     </div>
 
                     {/* Key Deliverables Metadata */}
-                    <div className={`pt-2 border-t border-[#D4CFC3]/50 flex flex-wrap items-center justify-between gap-2 ${project.id === 'foodela' ? 'justify-center' : ''}`}>
-                      <div className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] sm:text-[11px] font-mono text-zinc-500 ${project.id === 'foodela' ? 'justify-center' : ''}`}>
+                    <div className={`pt-1 sm:pt-2 border-t border-[#D4CFC3]/50 flex items-center justify-between gap-1.5 sm:gap-2 ${project.id === 'foodela' ? 'justify-center' : ''}`}>
+                      <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[9px] xs:text-[9.5px] sm:text-[11px] font-mono text-zinc-500 ${project.id === 'foodela' ? 'justify-center' : ''}`}>
                         {project.deliverables.slice(0, 2).map((deliv, i) => (
                           <React.Fragment key={deliv}>
                             {i > 0 && <span aria-hidden="true" className="text-zinc-400">·</span>}
@@ -591,9 +595,9 @@ export const UiUxDesignSection: React.FC = () => {
                       </div>
 
                       {/* Explore CTA */}
-                      <span className="inline-flex items-center gap-1 text-xs font-mono font-bold tracking-wider text-[#D93632] group-hover:translate-x-1 transition-transform duration-300 uppercase shrink-0">
+                      <span className="inline-flex items-center gap-0.5 sm:gap-1 text-[10.5px] sm:text-xs font-mono font-bold tracking-wider text-[#D93632] group-hover:translate-x-1 transition-transform duration-300 uppercase shrink-0">
                         <span>View</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
                       </span>
                     </div>
                   </div>
