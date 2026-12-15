@@ -343,10 +343,10 @@ export const CreativeArchiveBoard: React.FC = () => {
           {/* Modal Main Viewport */}
           <div
             className="relative flex-1 w-full max-w-6xl flex items-center justify-center overflow-auto my-auto py-4"
-            onClick={(e) => e.stopPropagation()}
           >
             <img
               src={ARCHIVE_ITEMS[activeItemIndex].imageSrc}
+              onClick={(e) => e.stopPropagation()}
               onError={(e) => {
                 const t = e.currentTarget;
                 if (t.src !== ARCHIVE_ITEMS[activeItemIndex].fallbackSrc) {

@@ -46,8 +46,8 @@ export const AboutSection: React.FC = () => {
   return (
     <section id="about" className="relative w-full bg-transparent text-[#E1E0CC] overflow-hidden p-0">
       {/* Full-bleed Container for the physical collage workspace */}
-      <div className="relative w-full min-h-[1480px] sm:min-h-[1350px] md:min-h-[850px] lg:min-h-[900px] overflow-hidden bg-zinc-950">
-        
+      <div className="relative w-full min-h-[1510px] sm:min-h-[1350px] md:min-h-[850px] lg:min-h-[900px] overflow-hidden bg-zinc-950">
+
         {/* ==========================================
             LAYER 1 — BACKGROUND (Lowest: z-0)
             High-res landscape teal lockers with open red locker
@@ -66,7 +66,7 @@ export const AboutSection: React.FC = () => {
             TOP ARROW OVERLAY — Right-facing L->R (z-25)
             Shifted upward ~30px so it sits comfortably above collage elements
            ========================================== */}
-        <div className="about-arrow-overlay-top absolute top-[-14px] sm:top-[-10px] md:top-[-6px] left-0 right-0 z-25 w-full pointer-events-none">
+        <div className="about-arrow-overlay-top absolute top-0 sm:top-[-10px] md:top-[-6px] left-0 right-0 z-25 w-full pointer-events-none">
           <ArrowMarquee direction="right" />
         </div>
 
@@ -74,7 +74,7 @@ export const AboutSection: React.FC = () => {
             LAYER 3 — COBALT BLUE FOLDER (React Bits Toolkit)
             Placed in exact same footprint on teal lockers
            ========================================== */}
-        <div className="about-layer-folder absolute z-10 left-1/2 -translate-x-1/2 top-[340px] sm:left-[5%] sm:translate-x-0 sm:top-[75px] md:left-[6%] md:top-[90px] lg:left-[8%] lg:top-[100px] w-[240px] sm:w-[280px] md:w-[330px] h-[160px] sm:h-[185px] md:h-[210px] transform -rotate-3 transition-transform duration-300 hover:-rotate-1 hover:scale-[1.02]">
+        <div className="about-layer-folder absolute z-10 left-1/2 -translate-x-1/2 top-[390px] sm:left-[5%] sm:translate-x-0 sm:top-[75px] md:left-[6%] md:top-[90px] lg:left-[8%] lg:top-[100px] w-[260px] sm:w-[280px] md:w-[330px] h-[175px] sm:h-[185px] md:h-[210px] transform -rotate-3 transition-transform duration-300 hover:-rotate-1 hover:scale-[1.02]">
           <Folder
             label="tools"
             color="#0B6BFB"
@@ -87,7 +87,7 @@ export const AboutSection: React.FC = () => {
         {/* ==========================================
             LAYER 5 — PORTRAIT (Interactive Stacked Photo Swap)
            ========================================== */}
-        <div className="about-layer-portrait absolute z-10 left-1/2 -translate-x-1/2 top-[38px] sm:left-auto sm:translate-x-0 sm:right-[5%] sm:top-[65px] md:right-[8%] md:top-[80px] lg:right-[10%] lg:top-[90px] w-[260px] sm:w-[280px] md:w-[300px] transition-transform duration-300 hover:scale-[1.02]">
+        <div className="about-layer-portrait absolute z-10 left-1/2 -translate-x-1/2 top-[56px] sm:left-auto sm:translate-x-0 sm:right-[5%] sm:top-[65px] md:right-[8%] md:top-[80px] lg:right-[10%] lg:top-[90px] w-[275px] sm:w-[280px] md:w-[300px] transition-transform duration-300 hover:scale-[1.02]">
           <div
             onClick={() => setIsPortraitFlipped(!isPortraitFlipped)}
             onKeyDown={(e) => {
@@ -147,7 +147,7 @@ export const AboutSection: React.FC = () => {
             >
               {/* Top-Left Masking Tape */}
               <div className="absolute -top-3 -left-3 w-14 sm:w-16 h-6 bg-amber-100/70 backdrop-blur-sm border border-black/5 transform -rotate-12 shadow-sm pointer-events-none z-30" />
-              
+
               {/* Bottom-Right Masking Tape */}
               <div className="absolute -bottom-3 -right-3 w-14 sm:w-16 h-6 bg-amber-100/70 backdrop-blur-sm border border-black/5 transform rotate-12 shadow-sm pointer-events-none z-30" />
 
@@ -166,7 +166,7 @@ export const AboutSection: React.FC = () => {
         {/* ==========================================
             LAYER 4 — MAIN BIOGRAPHY PAPER SHEET
            ========================================== */}
-        <div className="about-layer-main-bio absolute z-15 left-[50%] -translate-x-[50%] top-[530px] sm:top-[300px] md:top-[80px] md:left-[43%] lg:top-[90px] lg:left-[45%] w-[calc(100%-28px)] max-w-[420px] sm:w-[440px] md:w-[510px]">
+        <div className="about-layer-main-bio absolute z-15 left-[50%] -translate-x-[50%] top-[595px] sm:top-[300px] md:top-[80px] md:left-[43%] lg:top-[90px] lg:left-[45%] w-[calc(100%-28px)] max-w-[420px] sm:w-[440px] md:w-[510px]">
           <motion.div
             whileHover={{ scale: 1.015, rotate: 3 }}
             whileTap={{ scale: 0.985 }}
@@ -245,7 +245,7 @@ export const AboutSection: React.FC = () => {
               </div>
               <div className="flex flex-col items-start sm:items-end shrink-0 gap-1 pt-1 sm:pt-0 border-t sm:border-t-0 border-zinc-100">
                 <a
-                  href="/assets/aistudio/Shiva_M_UX_UI_Designer_Resume_Updated_5bbc9149.pdf"
+                  href="/assets/aistudio/Shiva_M_UX_UI_Designer_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
@@ -269,7 +269,7 @@ export const AboutSection: React.FC = () => {
         {/* ==========================================
             LAYER 7 — DESIGN NOTES & CONTACT SHEET (Static Presentation Card)
            ========================================== */}
-        <div className="about-layer-design-notes absolute z-10 left-1/2 -translate-x-1/2 top-[1150px] sm:top-auto sm:left-[5%] sm:translate-x-0 sm:bottom-[75px] md:left-[5%] md:bottom-[80px] lg:left-[6%] lg:bottom-[85px] w-[calc(100%-28px)] max-w-[360px] sm:w-[285px] md:w-[315px]">
+        <div className="about-layer-design-notes absolute z-10 left-1/2 -translate-x-1/2 top-[1210px] sm:top-auto sm:left-[5%] sm:translate-x-0 sm:bottom-[75px] md:left-[5%] md:bottom-[80px] lg:left-[6%] lg:bottom-[85px] w-[calc(100%-28px)] max-w-[360px] sm:w-[285px] md:w-[315px]">
           <div className="relative bg-[#F5F2EA] p-4 sm:p-5 shadow-xl border border-zinc-300 transform -rotate-1 rounded-sm mb-0 md:mb-[88px]">
             <div className="flex items-center justify-between border-b border-zinc-300 pb-2 mb-2.5 font-mono text-[10px] text-zinc-500 uppercase">
               <span className="font-bold text-zinc-800">DESIGN NOTES</span>
@@ -400,7 +400,7 @@ export const AboutSection: React.FC = () => {
                     </div>
                     <div className="flex flex-col items-end shrink-0 gap-1.5">
                       <a
-                        href="/assets/aistudio/Shiva_M_UX_UI_Designer_Resume_Updated_5bbc9149.pdf"
+                        href="/assets/aistudio/Shiva_M_UX_UI_Designer_Resume.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 font-mono text-xs sm:text-sm font-bold text-[#E53935] hover:text-[#c53030] transition-colors py-1.5 px-3 rounded bg-[#E53935]/5 hover:bg-[#E53935]/10 cursor-pointer"
@@ -458,10 +458,10 @@ export const AboutSection: React.FC = () => {
                         </h4>
                         <span className="font-mono text-[10px] text-zinc-500 font-bold">2 TOOLS</span>
                       </div>
-                      
+
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {/* Figma */}
-                        <motion.div 
+                        <motion.div
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.05 }}
@@ -483,7 +483,7 @@ export const AboutSection: React.FC = () => {
                         </motion.div>
 
                         {/* Google Stitch */}
-                        <motion.div 
+                        <motion.div
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.1 }}
@@ -515,10 +515,10 @@ export const AboutSection: React.FC = () => {
                         </h4>
                         <span className="font-mono text-[10px] text-zinc-500 font-bold">3 TOOLS</span>
                       </div>
-                      
+
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         {/* Adobe Photoshop */}
-                        <motion.div 
+                        <motion.div
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.15 }}
@@ -540,7 +540,7 @@ export const AboutSection: React.FC = () => {
                         </motion.div>
 
                         {/* Adobe Illustrator */}
-                        <motion.div 
+                        <motion.div
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.2 }}
@@ -562,7 +562,7 @@ export const AboutSection: React.FC = () => {
                         </motion.div>
 
                         {/* Adobe InDesign */}
-                        <motion.div 
+                        <motion.div
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.25 }}
@@ -594,10 +594,10 @@ export const AboutSection: React.FC = () => {
                         </h4>
                         <span className="font-mono text-[10px] text-zinc-500 font-bold">4 TOOLS</span>
                       </div>
-                      
+
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                         {/* Claude Code */}
-                        <motion.div 
+                        <motion.div
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.3 }}
@@ -619,7 +619,7 @@ export const AboutSection: React.FC = () => {
                         </motion.div>
 
                         {/* ChatGPT */}
-                        <motion.div 
+                        <motion.div
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.35 }}
@@ -641,7 +641,7 @@ export const AboutSection: React.FC = () => {
                         </motion.div>
 
                         {/* Antigravity */}
-                        <motion.div 
+                        <motion.div
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.4 }}
@@ -663,7 +663,7 @@ export const AboutSection: React.FC = () => {
                         </motion.div>
 
                         {/* Google AI Studio */}
-                        <motion.div 
+                        <motion.div
                           initial={{ opacity: 0, y: 12 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 0.45 }}

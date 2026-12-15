@@ -242,7 +242,7 @@ export const VerdeCaseStudy: React.FC<VerdeCaseStudyProps> = ({ onClose }) => {
           {/* ========================================================
               2. LIVE WEBSITE PREVIEW (INTERACTIVE IFRAME)
              ======================================================== */}
-          <section id="verde-preview" className="space-y-4 pt-6 border-t border-[#B8C7BA]">
+          <section id="verde-preview" className="w-full min-w-0 space-y-4 pt-6 border-t border-[#B8C7BA]">
             <div className="space-y-1">
               <div className="flex items-center gap-2 font-mono text-xs font-bold tracking-widest text-[#1B3B2B] uppercase">
                 <span>02</span>
@@ -259,12 +259,12 @@ export const VerdeCaseStudy: React.FC<VerdeCaseStudyProps> = ({ onClose }) => {
 
             {/* EMBEDDED IFRAME CONTAINER */}
             <div className="relative w-full rounded-sm border border-[#2B4737] overflow-hidden bg-[#15241C] shadow-xl">
-              <div className="flex items-center justify-between px-4 py-3 bg-[#0E1A14] border-b border-[#2B4737]">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-400/80" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-400/80" />
-                  <div className="w-3 h-3 rounded-full bg-green-400/80" />
-                  <span className="font-mono text-xs text-[#88A090] ml-2 font-bold truncate max-w-xs sm:max-w-md">
+              <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 bg-[#0E1A14] border-b border-[#2B4737]">
+                <div className="flex items-center gap-2 min-w-0 flex-1">
+                  <div className="w-3 h-3 rounded-full bg-red-400/80 shrink-0" />
+                  <div className="w-3 h-3 rounded-full bg-yellow-400/80 shrink-0" />
+                  <div className="w-3 h-3 rounded-full bg-green-400/80 shrink-0" />
+                  <span className="font-mono text-xs text-[#88A090] ml-1 sm:ml-2 font-bold truncate min-w-0 sm:max-w-md">
                     {liveProductUrl}
                   </span>
                 </div>
@@ -272,19 +272,20 @@ export const VerdeCaseStudy: React.FC<VerdeCaseStudyProps> = ({ onClose }) => {
                   href={liveProductUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#1B3B2B] hover:bg-[#2D5A43] text-[#6CB087] hover:text-white font-mono text-xs font-bold uppercase rounded-xs transition-colors"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 bg-[#1B3B2B] hover:bg-[#2D5A43] text-[#6CB087] hover:text-white font-mono text-[11px] sm:text-xs font-bold uppercase rounded-xs transition-colors"
                 >
                   <span>Open Live Site</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
 
-              <div className="relative w-full h-[520px] sm:h-[600px] md:h-[680px] bg-[#F4F1EA]">
+              <div className="relative w-full min-w-0 min-h-0 h-[70vh] min-h-[480px] sm:h-[600px] md:h-[680px] bg-[#F4F1EA]">
                 <iframe
                   src={liveProductUrl}
                   title="VERDE Live Website Interactive Embed"
-                  className="w-full h-full border-none"
-                  loading="lazy"
+                  className="block w-full h-full min-w-0 min-h-0 border-none touch-auto"
+                  style={{ width: "100%", height: "100%", display: "block" }}
+                  loading="eager"
                 />
               </div>
             </div>

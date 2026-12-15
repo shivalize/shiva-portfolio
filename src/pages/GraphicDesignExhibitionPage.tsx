@@ -270,7 +270,7 @@ export const GraphicDesignExhibitionPage: React.FC<GraphicDesignExhibitionPagePr
       />
 
       {/* INDEPENDENT STICKY BACK TO PORTFOLIO BUTTON */}
-      <div className="fixed top-3.5 sm:top-5 left-3 sm:left-6 md:left-8 z-40">
+      <div className="fixed top-[68px] sm:top-5 left-3 sm:left-6 md:left-8 z-40">
         <button
           onClick={onBackToPortfolio}
           className="group inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[#121212]/90 hover:bg-[#D93632] text-white font-mono text-xs font-bold tracking-wider uppercase transition-all duration-300 shadow-md backdrop-blur-md cursor-pointer active:scale-95 border border-white/10"
@@ -283,9 +283,9 @@ export const GraphicDesignExhibitionPage: React.FC<GraphicDesignExhibitionPagePr
       </div>
 
       {/* PAGE HEADER HERO TITLE */}
-      <section className="relative z-10 pt-20 sm:pt-24 md:pt-28 pb-8 px-4 sm:px-8 max-w-7xl mx-auto">
+      <section className="relative z-10 pt-28 sm:pt-24 md:pt-28 pb-8 px-4 sm:px-8 max-w-7xl mx-auto">
         {/* INTERACTIVE REACT BITS LANYARD ID CARD */}
-        <div className="absolute z-5 top-[-40px] sm:top-[-50px] md:top-[-70px] left-[55%] sm:left-[58%] md:left-[52%] lg:left-[54%] -translate-x-1/2 w-[240px] sm:w-[270px] md:w-[310px] lg:w-[340px] h-[480px] sm:h-[520px] md:h-[560px] pointer-events-auto hidden md:block">
+        <div className="absolute z-5 top-[-20px] sm:top-[-40px] md:top-[-70px] left-[74%] sm:left-[62%] md:left-[52%] lg:left-[54%] -translate-x-1/2 w-[150px] sm:w-[220px] md:w-[310px] lg:w-[340px] h-[270px] sm:h-[380px] md:h-[560px] pointer-events-auto">
           <Lanyard
             frontImage="/assets/aistudio/Stern_Anime_Portrait_on_Textured_Paper_afb233ea.png"
             imageFit="contain"
@@ -334,7 +334,7 @@ export const GraphicDesignExhibitionPage: React.FC<GraphicDesignExhibitionPagePr
           </div>
 
           {/* INTERACTIVE TOOLS FOLDER */}
-          <div className="flex-shrink-0 lg:mt-8 self-center lg:self-auto relative z-10">
+          <div className="flex-shrink-0 lg:mt-8 self-center lg:self-auto relative z-10 scale-[0.76] sm:scale-100 origin-center">
             <Folder
               label="TOOLS"
               color="#E6B84F"

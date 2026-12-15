@@ -131,7 +131,7 @@ export const HtmlCssSection: React.FC = () => {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 480) {
-        setFolderSize(1.25); // ~280px on mobile
+        setFolderSize(1.45); // ~324px on mobile for crisp, legible previews
       } else if (window.innerWidth < 768) {
         setFolderSize(1.85); // ~414px on tablet
       } else {
@@ -353,24 +353,24 @@ export const HtmlCssSection: React.FC = () => {
             {PROJECTS.map((project) => (
               <div
                 key={project.id}
-                className="w-full h-full p-3.5 sm:p-4.5 flex flex-col justify-between bg-[#F8F5ED] text-[#171717] select-none cursor-pointer group"
+                className="w-full h-full p-2 sm:p-4.5 flex flex-col justify-between bg-[#F8F5ED] text-[#171717] select-none cursor-pointer group overflow-hidden"
                 onClick={(e) => {
                   e.stopPropagation();
                   setActiveProjectId(project.id);
                 }}
               >
                 {/* Header */}
-                <div className="w-full flex items-center justify-between pb-1.5 border-b border-neutral-300/80 mb-1.5">
-                  <span className="font-display font-black text-lg sm:text-xl text-[#E52222]">
+                <div className="w-full flex items-center justify-between pb-1 sm:pb-1.5 border-b border-neutral-300/80 mb-1 sm:mb-1.5">
+                  <span className="font-display font-black text-sm sm:text-xl text-[#E52222]">
                     {project.number}
                   </span>
-                  <span className="font-mono-ibm text-[8.5px] sm:text-[9.5px] font-semibold text-neutral-500 uppercase bg-neutral-200/70 px-2 py-0.5 rounded-[1px]">
+                  <span className="font-mono-ibm text-[7.5px] sm:text-[9.5px] font-semibold text-neutral-500 uppercase bg-neutral-200/70 px-1.5 sm:px-2 py-0.5 rounded-[1px]">
                     {project.category}
                   </span>
                 </div>
 
                 {/* Preview Slot Container */}
-                <div className="relative w-full aspect-[16/10] bg-neutral-900 rounded-[2px] overflow-hidden flex items-center justify-center p-2.5 border border-neutral-800 my-1.5 group-hover:border-[#FF5500]/40 transition-colors">
+                <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-neutral-900 rounded-[2px] overflow-hidden flex items-center justify-center p-0 sm:p-2.5 border border-neutral-800 my-1 sm:my-1.5 group-hover:border-[#FF5500]/40 transition-colors">
                   <img
                     src={
                       project.id === "last-tide"
@@ -390,17 +390,17 @@ export const HtmlCssSection: React.FC = () => {
                 </div>
 
                 {/* Details */}
-                <div className="flex-1 flex flex-col justify-between pt-1">
+                <div className="flex-1 flex flex-col justify-between pt-0.5 sm:pt-1 min-h-0">
                   <div>
-                    <h4 className="font-display font-extrabold text-xs sm:text-sm text-[#171717] leading-tight mb-0.5 group-hover:text-[#E52222] transition-colors">
+                    <h4 className="font-display font-extrabold text-[11px] sm:text-sm text-[#171717] leading-tight mb-0.5 group-hover:text-[#E52222] transition-colors line-clamp-1 sm:line-clamp-none">
                       {project.title}
                     </h4>
-                    <p className="font-space text-[10px] sm:text-[11px] text-neutral-600 line-clamp-2 leading-snug">
+                    <p className="font-space text-[9px] sm:text-[11px] text-neutral-600 line-clamp-1 sm:line-clamp-2 leading-snug">
                       {project.description}
                     </p>
                   </div>
 
-                  <div className="pt-1.5 border-t border-neutral-300/60 flex items-center justify-between mt-1.5">
+                  <div className="pt-1 sm:pt-1.5 border-t border-neutral-300/60 flex items-center justify-between mt-1 sm:mt-1.5">
                     <div className="flex items-center gap-1 flex-wrap">
                       {project.tags.slice(0, 2).map((tag, tIdx) => (
                         <span
@@ -518,7 +518,7 @@ export const HtmlCssSection: React.FC = () => {
                   {activeProject.subtitle}
                 </p>
 
-                <div className="relative w-full aspect-[16/9] bg-neutral-950 rounded-[2px] border border-neutral-800 overflow-hidden shadow-inner">
+                <div className="relative w-full h-[320px] sm:h-auto sm:aspect-[16/9] bg-neutral-950 rounded-[2px] border border-neutral-800 overflow-hidden shadow-inner">
                   <iframe
                     src={getAsciiSrc(activeProject.id)}
                     className="absolute inset-0 w-full h-full border-0"
@@ -626,7 +626,7 @@ export const HtmlCssSection: React.FC = () => {
                   Actual Experience
                 </h2>
 
-                <div className="relative w-full aspect-[16/10] bg-neutral-950 rounded-[2px] border border-neutral-800 overflow-hidden mb-6">
+                <div className="relative w-full h-[360px] sm:h-auto sm:aspect-[16/10] bg-neutral-950 rounded-[2px] border border-neutral-800 overflow-hidden mb-6">
                   <iframe
                     src={getAsciiSrc(activeProject.id)}
                     className="absolute inset-0 w-full h-full border-0 pointer-events-none select-none"

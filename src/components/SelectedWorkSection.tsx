@@ -110,7 +110,7 @@ export const SelectedWorkSection: React.FC = () => {
       tl.to(
         selectedRef.current,
         {
-          y: "-5.5vh",
+          y: () => (window.innerWidth < 640 ? "0vh" : "-5.5vh"),
           x: () => getTravelDistances().targetX_selected,
           scale: () => (window.innerWidth < 640 ? 0.72 : 0.65),
           duration: 1.0,
@@ -121,7 +121,7 @@ export const SelectedWorkSection: React.FC = () => {
       tl.to(
         workRef.current,
         {
-          y: "-5.5vh",
+          y: () => (window.innerWidth < 640 ? "0vh" : "-5.5vh"),
           x: () => getTravelDistances().targetX_work,
           scale: () => (window.innerWidth < 640 ? 0.72 : 0.65),
           duration: 1.0,
@@ -233,17 +233,14 @@ export const SelectedWorkSection: React.FC = () => {
             Starts naturally centered as "SELECTED WORK" with zero initial overlap.
             "SELECTED" moves left, "WORK" moves right into sticky corners.
            ======================================================== */}
-        <div className="relative z-30 w-full pt-1 sm:pt-2 md:pt-3 flex items-center justify-center gap-3 sm:gap-4 md:gap-6 px-6 sm:px-12 md:px-16">
+        <div className="relative z-30 w-full pt-14 sm:pt-2 md:pt-3 flex items-center justify-center gap-2 sm:gap-4 md:gap-6 px-4 sm:px-12 md:px-16">
           {/* "SELECTED" Word */}
           <div
             ref={selectedRef}
             className="origin-left select-none inline-block shrink-0"
           >
             <h2
-              className="font-display font-black tracking-tighter text-[#121212] uppercase leading-none whitespace-nowrap"
-              style={{
-                fontSize: "clamp(1.75rem, 4.5vw, 3.85rem)",
-              }}
+              className="font-display font-black tracking-tighter text-[#121212] uppercase leading-none whitespace-nowrap text-[21px] sm:text-[clamp(1.75rem,4.5vw,3.85rem)]"
             >
               SELECTED
             </h2>
@@ -255,10 +252,7 @@ export const SelectedWorkSection: React.FC = () => {
             className="origin-right select-none inline-block shrink-0"
           >
             <h2
-              className="font-display font-black tracking-tighter text-[#121212] uppercase leading-none whitespace-nowrap"
-              style={{
-                fontSize: "clamp(1.75rem, 4.5vw, 3.85rem)",
-              }}
+              className="font-display font-black tracking-tighter text-[#121212] uppercase leading-none whitespace-nowrap text-[21px] sm:text-[clamp(1.75rem,4.5vw,3.85rem)]"
             >
               WORK
             </h2>

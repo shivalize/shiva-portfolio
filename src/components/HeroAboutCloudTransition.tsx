@@ -43,8 +43,14 @@ export const HeroAboutCloudTransition: React.FC = () => {
 
     const runTransition = () => {
       hasTransitioned.current = true;
+      const isMobile = window.innerWidth < 640;
       const lenis = (window as any).lenis;
       if (lenis) lenis.stop();
+
+      // On mobile, keep About concealed until clouds fully cover the viewport
+      if (isMobile) {
+        gsap.set(aboutEl, { autoAlpha: 0 });
+      }
 
       const scrollToAboutTop = () => {
         const targetTop = aboutEl.getBoundingClientRect().top + window.scrollY;
@@ -52,17 +58,23 @@ export const HeroAboutCloudTransition: React.FC = () => {
         if (lenis) {
           try {
             lenis.scrollTo(aboutEl, { immediate: true, offset: 0, force: true });
-          } catch {}
+          } catch { }
+        }
+        if (isMobile) {
+          gsap.set(aboutEl, { autoAlpha: 1 });
         }
       };
 
       const tl = gsap.timeline({
         onComplete: () => {
+          if (isMobile) {
+            gsap.set(aboutEl, { autoAlpha: 1 });
+          }
           if (lenis) lenis.start();
           try {
             const ScrollTrigger = (window as any).ScrollTrigger || (gsap as any).ScrollTrigger;
             if (ScrollTrigger) ScrollTrigger.refresh();
-          } catch {}
+          } catch { }
         },
       });
 
@@ -107,6 +119,7 @@ export const HeroAboutCloudTransition: React.FC = () => {
       if (aboutPreview) tl.to(aboutPreview, { opacity: 0, duration: 0.08, ease: "power1.out" }, 2.32);
     };
 
+    const isMobileViewport = window.innerWidth < 640;
     const observer = new IntersectionObserver(
       ([entry]) => {
         // If direct navigation to Work, Contact or other section is in progress, suppress cloud transition
@@ -128,9 +141,35 @@ export const HeroAboutCloudTransition: React.FC = () => {
           }
         }
       },
-      { threshold: 0.1 }
+      {
+        threshold: isMobileViewport ? 0.01 : 0.1,
+        rootMargin: isMobileViewport ? "0px 0px 180px 0px" : "0px",
+      }
     );
     observer.observe(aboutEl);
+
+    // On mobile, trigger cloud transition ONLY when scrolling DOWN from Hero,
+    // before the red ABOUT ribbon or any About content enters the viewport.
+    let lastScrollY = window.scrollY;
+    const handleMobileEarlyScroll = () => {
+      if (!isMobileViewport) return;
+      const y = window.scrollY;
+      const isScrollingDown = y > lastScrollY;
+      lastScrollY = y;
+
+      if ((window as any).__suppressHeroAboutTransition) return;
+
+      if (isScrollingDown && y > window.innerHeight * 0.12 && y < aboutEl.offsetTop + 100 && !hasTransitioned.current) {
+        hasTransitioned.current = true;
+        runTransition();
+      } else if (!isScrollingDown && y < aboutEl.offsetTop * 0.35 && hasTransitioned.current) {
+        hasTransitioned.current = false;
+      }
+    };
+
+    if (isMobileViewport) {
+      window.addEventListener("scroll", handleMobileEarlyScroll, { passive: true });
+    }
 
     // Expose programmatic trigger exclusively for About navigation from Hero
     (window as any).runHeroAboutTransition = () => {
@@ -143,6 +182,9 @@ export const HeroAboutCloudTransition: React.FC = () => {
 
     return () => {
       observer.disconnect();
+      if (isMobileViewport) {
+        window.removeEventListener("scroll", handleMobileEarlyScroll);
+      }
       delete (window as any).runHeroAboutTransition;
     };
   }, []);

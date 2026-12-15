@@ -87,8 +87,25 @@ export const PrismaHero: React.FC = () => {
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => {
+                  (window as any).__suppressHeroAboutTransition = true;
                   const workEl = document.getElementById("work");
-                  if (workEl) workEl.scrollIntoView({ behavior: "smooth" });
+                  const lenis = (window as any).lenis;
+                  if (workEl) {
+                    if (lenis) {
+                      lenis.scrollTo(workEl, {
+                        offset: 0,
+                        duration: 1.2,
+                        onComplete: () => {
+                          (window as any).__suppressHeroAboutTransition = false;
+                        },
+                      });
+                    } else {
+                      workEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                  }
+                  setTimeout(() => {
+                    (window as any).__suppressHeroAboutTransition = false;
+                  }, 1400);
                 }}
                 className="group inline-flex items-center gap-2.5 self-start rounded-full bg-[#E1E0CC] py-1.5 pl-5 pr-1.5 text-sm font-medium text-black transition-all duration-300 hover:bg-white hover:gap-3.5 sm:text-base cursor-pointer shadow-xl active:scale-95"
               >

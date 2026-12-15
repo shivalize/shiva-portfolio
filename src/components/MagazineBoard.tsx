@@ -113,7 +113,7 @@ export const MagazineBoardComponent: React.FC = () => {
       const img = new Image();
       img.src = item.src;
       if ("decode" in img) {
-        img.decode().catch(() => {});
+        img.decode().catch(() => { });
       }
     });
   }, []);
@@ -314,31 +314,18 @@ export const MagazineBoardComponent: React.FC = () => {
                 ref={(el) => {
                   rowsRef.current[rowIndex] = el;
                 }}
-                className="relative w-full bg-white rounded-[2px] sm:rounded-[3px] p-2.5 sm:p-4 md:p-5 lg:p-6 shadow-[0_6px_16px_rgba(0,0,0,0.18),0_2px_4px_rgba(0,0,0,0.08)] border border-neutral-100 transition-all duration-300 [transform:translateZ(0)]"
-                style={{
-                  ...(rowIndex === 0 ? { width: '500px', height: '648.925px' } : {}),
-                  ...(rowIndex === 5 ? { width: '495px', paddingRight: '20px', marginRight: '0px', height: '648.925px' } : {})
-                }}
+                className={`relative w-full bg-white rounded-[2px] sm:rounded-[3px] p-2.5 sm:p-4 md:p-5 lg:p-6 shadow-[0_6px_16px_rgba(0,0,0,0.18),0_2px_4px_rgba(0,0,0,0.08)] border border-neutral-100 transition-all duration-300 [transform:translateZ(0)] ${rowIndex === 0 ? "sm:w-[500px] sm:h-[648.925px]" : ""
+                  } ${rowIndex === 5 ? "sm:w-[495px] sm:pr-[20px] sm:mr-0 sm:h-[648.925px]" : ""
+                  }`}
               >
                 <div
-                  className={`grid gap-2.5 sm:gap-4 md:gap-5 lg:gap-6 w-full ${
-                    rowItems.length === 1 ? "grid-cols-1 max-w-md mx-auto" : "grid-cols-1 sm:grid-cols-2"
-                  }`}
+                  className={`grid gap-2.5 sm:gap-4 md:gap-5 lg:gap-6 w-full ${rowItems.length === 1 ? "grid-cols-1 max-w-md mx-auto" : "grid-cols-1 sm:grid-cols-2"
+                    }`}
                 >
                   {rowItems.map((item, itemIndex) => (
                     <div
                       key={item.id}
-                      onClick={() => setActiveItem(item)}
-                      className="group relative w-full aspect-[3/4] bg-[#EDEAE3] border border-[#DDD9CE]/70 rounded-[1px] overflow-hidden cursor-pointer transition-all duration-300 hover:border-[#171717] hover:shadow-md [transform:translateZ(0)] [contain:paint]"
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          setActiveItem(item);
-                        }
-                      }}
-                      aria-label={`Inspect ${item.title}`}
+                      className="group relative w-full aspect-[3/4] bg-[#EDEAE3] border border-[#DDD9CE]/70 rounded-[1px] overflow-hidden transition-all duration-300 hover:border-[#171717] hover:shadow-md [transform:translateZ(0)] [contain:paint]"
                     >
                       <img
                         src={item.src}
@@ -362,13 +349,6 @@ export const MagazineBoardComponent: React.FC = () => {
                           ...(rowIndex === 4 && itemIndex === 1 ? { backgroundColor: '#ffffff' } : {})
                         }}
                       />
-                      {/* Hover Inspect Indicator */}
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-all duration-300 flex items-center justify-center pointer-events-none">
-                        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-[#171717]/95 text-white font-mono text-[10px] sm:text-xs uppercase px-3 py-1.5 rounded-full border border-white/20 shadow-lg flex items-center gap-1.5">
-                          <ZoomIn className="w-3 h-3 text-[#E52222]" />
-                          <span>Inspect Page</span>
-                        </div>
-                      </div>
                     </div>
                   ))}
                 </div>
@@ -377,61 +357,6 @@ export const MagazineBoardComponent: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* FULL-SCREEN LIGHTBOX MODAL */}
-      {activeItem && (
-        <div
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6 md:p-8 animate-in fade-in duration-200"
-          onClick={() => setActiveItem(null)}
-        >
-          {/* Top Bar */}
-          <div
-            className="w-full max-w-5xl flex items-center justify-between pb-3 sm:pb-4 border-b border-white/10 text-white select-none"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div>
-              <p className="font-mono text-[10px] sm:text-xs text-[#E52222] uppercase tracking-widest">
-                {activeItem.pageNumber} · JOHN LENNON MAGAZINE EDITORIAL
-              </p>
-              <h3 className="font-display font-bold text-base sm:text-lg text-white tracking-tight">
-                {activeItem.title}
-              </h3>
-            </div>
-            <button
-              onClick={() => setActiveItem(null)}
-              className="p-2 sm:p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition-colors cursor-pointer"
-              aria-label="Close modal"
-            >
-              <X className="w-5 h-5 sm:w-6 sm:h-6" />
-            </button>
-          </div>
-
-          {/* Modal Image Viewport */}
-          <div
-            className="relative flex-1 w-full max-w-5xl flex items-center justify-center overflow-auto my-auto py-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={activeItem.src}
-              decoding="async"
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = activeItem.fallbackSrc;
-              }}
-              alt={activeItem.title}
-              className="max-h-[82vh] w-auto max-w-full object-contain rounded-[2px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] border border-white/10"
-            />
-          </div>
-
-          {/* Modal Footer */}
-          <div
-            className="w-full max-w-5xl pt-3 flex items-center justify-between font-mono text-[11px] text-white/50 select-none"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <span>{activeItem.subtitle}</span>
-            <span className="hidden sm:inline">Use Left/Right arrows or press ESC to exit</span>
-          </div>
-        </div>
-      )}
     </section>
   );
 };

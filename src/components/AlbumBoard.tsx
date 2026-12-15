@@ -311,16 +311,15 @@ export const AlbumBoardComponent: React.FC = () => {
           {/* Modal Image Viewport */}
           <div
             className="relative flex-1 w-full max-w-5xl flex items-center justify-center overflow-auto my-auto py-4"
-            onClick={(e) => e.stopPropagation()}
           >
             <img
               src={activeItem.src}
-              decoding="async"
+              onClick={(e) => e.stopPropagation()}
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src = activeItem.fallbackSrc;
               }}
               alt={activeItem.title}
-              className="max-h-[82vh] w-auto max-w-full object-contain rounded-[2px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] border border-white/10"
+              className="w-full sm:w-auto h-auto max-h-[75vh] sm:max-h-[82vh] max-w-full object-contain rounded-[2px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] border border-white/10"
             />
           </div>
 

@@ -464,15 +464,15 @@ export const WebsiteUIBoard: React.FC = () => {
           {/* Modal Viewport with Navigation Arrows */}
           <div
             className="relative flex-1 w-full max-w-6xl flex items-center justify-center overflow-auto my-auto py-2"
-            onClick={(e) => e.stopPropagation()}
           >
             {/* Previous Screen Button */}
             <button
-              onClick={() =>
+              onClick={(e) => {
+                e.stopPropagation();
                 setActiveScreenIndex(
                   activeScreenIndex > 0 ? activeScreenIndex - 1 : TISSOT_SCREENS.length - 1
-                )
-              }
+                );
+              }}
               className="absolute left-1 sm:left-4 z-20 p-2 sm:p-3 rounded-full bg-black/60 hover:bg-black/90 text-white border border-white/20 transition-all cursor-pointer backdrop-blur-sm"
               aria-label="Previous screen"
             >
@@ -480,7 +480,10 @@ export const WebsiteUIBoard: React.FC = () => {
             </button>
 
             {/* High-Resolution Screenshot */}
-            <div className="max-h-[82vh] overflow-y-auto max-w-full rounded-[2px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] border border-white/10 scrollbar-thin">
+            <div
+              className="max-h-[82vh] overflow-y-auto max-w-full rounded-[2px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] border border-white/10 scrollbar-thin"
+              onClick={(e) => e.stopPropagation()}
+            >
               <img
                 src={currentModalScreen.src}
                 onError={(e) => {
@@ -494,11 +497,12 @@ export const WebsiteUIBoard: React.FC = () => {
 
             {/* Next Screen Button */}
             <button
-              onClick={() =>
+              onClick={(e) => {
+                e.stopPropagation();
                 setActiveScreenIndex(
                   activeScreenIndex < TISSOT_SCREENS.length - 1 ? activeScreenIndex + 1 : 0
-                )
-              }
+                );
+              }}
               className="absolute right-1 sm:right-4 z-20 p-2 sm:p-3 rounded-full bg-black/60 hover:bg-black/90 text-white border border-white/20 transition-all cursor-pointer backdrop-blur-sm"
               aria-label="Next screen"
             >

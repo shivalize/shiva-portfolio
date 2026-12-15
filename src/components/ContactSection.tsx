@@ -183,7 +183,9 @@ export const ContactSection: React.FC = () => {
 
           {/* Prominent CTA Button */}
           <a
-            href="mailto:shiva.meppadath@gmail.com?subject=Portfolio%20enquiry"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=shiva.meppadath@gmail.com&su=Portfolio%20Inquiry%20%E2%80%94%20Shiva%20M.&body=Hi%20Shiva%2C%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20with%20you.%0A%5BWrite%20your%20message%20here%5D"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-7 sm:px-10 py-3.5 sm:py-4.5 bg-[#FAF9F5] text-[#1052D8] hover:bg-white rounded-full font-space font-bold text-sm sm:text-base tracking-wide uppercase transition-all duration-300 shadow-2xl hover:shadow-[0_12px_28px_rgba(0,0,0,0.3)] hover:scale-105 active:scale-95 group"
           >
             <span>GET IN TOUCH</span>
@@ -197,17 +199,19 @@ export const ContactSection: React.FC = () => {
             - Open to Design Opportunities labels
             - Designed & Built by Me • Closing Statement
            ======================================================== */}
-        <div className="relative z-20 w-full pt-6 border-t border-white/20 flex flex-col gap-6 sm:gap-8">
+        <div className="relative z-20 w-full pt-4 sm:pt-6 border-t border-white/20 flex flex-col gap-5 sm:gap-8 bg-[#1052D8]/30 backdrop-blur-sm sm:bg-transparent sm:backdrop-blur-none rounded-2xl sm:rounded-none p-4 sm:p-0 border border-white/20 sm:border-0 sm:border-t sm:border-white/20">
           {/* Horizontal Contact Row with Thin Dividers */}
-          <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-0 lg:divide-x lg:divide-white/20 text-left">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-0 divide-y divide-white/15 sm:divide-y-0 lg:divide-x lg:divide-white/20 text-left">
             {/* EMAIL */}
-            <div className="lg:pr-6 flex flex-col justify-between">
+            <div className="pb-3 sm:pb-0 lg:pr-6 flex flex-col justify-between">
               <span className="font-mono-ibm text-[11px] sm:text-xs text-white/60 uppercase font-medium mb-1.5 flex items-center gap-1.5">
                 <Mail className="w-3.5 h-3.5 text-white/60" />
                 Email
               </span>
               <a
-                href="mailto:shiva.meppadath@gmail.com"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=shiva.meppadath@gmail.com&su=Portfolio%20Inquiry%20%E2%80%94%20Shiva%20M.&body=Hi%20Shiva%2C%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20with%20you.%0A%5BWrite%20your%20message%20here%5D"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-space font-bold text-sm sm:text-base text-white hover:text-white/80 transition-colors break-all"
               >
                 shiva.meppadath@gmail.com
@@ -215,7 +219,7 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* LINKEDIN */}
-            <div className="lg:px-6 flex flex-col justify-between">
+            <div className="pt-3 pb-3 sm:pt-0 sm:pb-0 lg:px-6 flex flex-col justify-between">
               <span className="font-mono-ibm text-[11px] sm:text-xs text-white/60 uppercase font-medium mb-1.5 flex items-center gap-1.5">
                 <Linkedin className="w-3.5 h-3.5 text-white/60" />
                 LinkedIn
@@ -232,7 +236,7 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* INSTAGRAM */}
-            <div className="lg:px-6 flex flex-col justify-between">
+            <div className="pt-3 pb-3 sm:pt-0 sm:pb-0 lg:px-6 flex flex-col justify-between">
               <span className="font-mono-ibm text-[11px] sm:text-xs text-white/60 uppercase font-medium mb-1.5 flex items-center gap-1.5">
                 <Instagram className="w-3.5 h-3.5 text-white/60" />
                 Instagram
@@ -249,7 +253,7 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* LOCATION */}
-            <div className="lg:pl-6 flex flex-col justify-between">
+            <div className="pt-3 sm:pt-0 lg:pl-6 flex flex-col justify-between">
               <span className="font-mono-ibm text-[11px] sm:text-xs text-white/60 uppercase font-medium mb-1.5 flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-white/60" />
                 Location
@@ -284,15 +288,17 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* BOTTOM CLOSING METADATA */}
-          <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono-ibm text-white/70">
-            <div className="flex items-center gap-3">
+          <div className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono-ibm text-white/70">
+            <div className="w-full sm:w-auto flex flex-wrap items-center justify-between sm:justify-start gap-x-3 gap-y-1">
               <span>DESIGNED & BUILT BY ME</span>
-              <span>•</span>
+              <span className="hidden sm:inline">•</span>
               <span>BENGALURU, INDIA</span>
             </div>
 
             <a
-              href="mailto:shiva.meppadath@gmail.com?subject=Let's%20create%20something"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=shiva.meppadath@gmail.com&su=Portfolio%20Inquiry%20%E2%80%94%20Shiva%20M.&body=Hi%20Shiva%2C%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20with%20you.%0A%5BWrite%20your%20message%20here%5D"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-white hover:text-white/80 font-space font-bold text-sm tracking-wide flex items-center gap-1.5 group"
             >
               <span>LET'S CREATE SOMETHING.</span>

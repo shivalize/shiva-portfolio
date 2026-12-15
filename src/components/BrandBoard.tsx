@@ -250,10 +250,10 @@ export const BrandBoard: React.FC = () => {
           {/* Modal Image Viewport */}
           <div
             className="relative flex-1 w-full max-w-5xl flex items-center justify-center overflow-auto my-auto py-2"
-            onClick={(e) => e.stopPropagation()}
           >
             <img
               src="/assets/aistudio/BRANBOARD_7ef50a75.png"
+              onClick={(e) => e.stopPropagation()}
               onError={(e) => {
                 const target = e.currentTarget as HTMLImageElement;
                 if (!target.dataset.triedBackup) {

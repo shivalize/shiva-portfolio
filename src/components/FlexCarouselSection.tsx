@@ -196,8 +196,7 @@ export const FlexCarouselSection: React.FC = () => {
         </div>
 
         <div
-          style={{ width: '100%', height: '560px', position: 'relative' }}
-          className="rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.12)] bg-[#EFECE4]/60 border border-[#D4CFC3]/80"
+          className="relative w-full h-[380px] sm:h-[560px] rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.12)] bg-[#EFECE4]/60 border border-[#D4CFC3]/80"
         >
           <FlexCarousel
             items={GRAPHIC_DESIGN_ITEMS}

@@ -17,16 +17,16 @@ export const ArrowMarquee: React.FC<ArrowMarqueeProps> = ({
 
   return (
     <div
-      className={`about-arrow-marquee relative w-full overflow-hidden select-none pointer-events-none bg-transparent ${className}`}
+      className={`about-arrow-marquee relative w-full overflow-hidden select-none pointer-events-none bg-transparent py-1 sm:py-0 ${className}`}
       aria-label={`Moving arrow ABOUT row pointing ${direction}`}
     >
       <div className={`flex whitespace-nowrap ${isRight ? "animate-marquee-ltr" : "animate-marquee-rtl"}`}>
-        {/* Set 1 with ~14-16px distinct transparent gap between individual arrows */}
-        <div className="flex items-center shrink-0 pr-3.5 sm:pr-4">
+        {/* Set 1 with consistent gap between individual arrows */}
+        <div className="flex items-center shrink-0 sm:pr-4">
           {arrows.map((text, i) => (
             <div
               key={`a1-${i}`}
-              className={`relative flex items-center justify-center bg-[#C41E3A] text-white font-black tracking-widest text-xs sm:text-sm md:text-base uppercase shadow-lg w-[160px] sm:w-[200px] md:w-[240px] h-[36px] sm:h-[42px] md:h-[48px] mr-3.5 sm:mr-4 shrink-0 ${
+              className={`relative flex items-center justify-center bg-[#C41E3A] text-white font-black tracking-widest text-[11px] sm:text-sm md:text-base uppercase shadow-lg w-[120px] sm:w-[200px] md:w-[240px] h-[32px] sm:h-[42px] md:h-[48px] mr-2.5 sm:mr-4 shrink-0 ${
                 !isRight ? "scale-x-[-1]" : ""
               }`}
               style={{
@@ -41,11 +41,11 @@ export const ArrowMarquee: React.FC<ArrowMarqueeProps> = ({
         </div>
 
         {/* Set 2 for 100% seamless infinite marquee loop */}
-        <div className="flex items-center shrink-0 pr-3.5 sm:pr-4" aria-hidden="true">
+        <div className="flex items-center shrink-0 sm:pr-4" aria-hidden="true">
           {arrows.map((text, i) => (
             <div
               key={`a2-${i}`}
-              className={`relative flex items-center justify-center bg-[#C41E3A] text-white font-black tracking-widest text-xs sm:text-sm md:text-base uppercase shadow-lg w-[160px] sm:w-[200px] md:w-[240px] h-[36px] sm:h-[42px] md:h-[48px] mr-3.5 sm:mr-4 shrink-0 ${
+              className={`relative flex items-center justify-center bg-[#C41E3A] text-white font-black tracking-widest text-[11px] sm:text-sm md:text-base uppercase shadow-lg w-[120px] sm:w-[200px] md:w-[240px] h-[32px] sm:h-[42px] md:h-[48px] mr-2.5 sm:mr-4 shrink-0 ${
                 !isRight ? "scale-x-[-1]" : ""
               }`}
               style={{

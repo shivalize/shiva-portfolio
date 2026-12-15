@@ -343,7 +343,7 @@ export const UiUxDesignSection: React.FC = () => {
       if (document.fonts) {
         document.fonts.ready.then(() => {
           if (isMounted) {
-            try { ScrollTrigger.refresh(); } catch {}
+            try { ScrollTrigger.refresh(); } catch { }
           }
         });
       }
@@ -356,7 +356,7 @@ export const UiUxDesignSection: React.FC = () => {
     let isMounted = true;
     const handleResize = () => {
       if (isMounted) {
-        try { ScrollTrigger.refresh(); } catch {}
+        try { ScrollTrigger.refresh(); } catch { }
       }
     };
     window.addEventListener("resize", handleResize);
@@ -396,14 +396,14 @@ export const UiUxDesignSection: React.FC = () => {
         Landscape-format transparent PNG spanning the section width from lower-left towards right.
         Opacity: 75% | Layer: z-[1] (Above grid background, strictly behind all content)
       */}
-      <div 
+      <div
         className="absolute inset-0 w-full h-full pointer-events-none z-[1] select-none overflow-hidden bg-transparent"
         aria-hidden="true"
       >
-        <img 
-          src="/assets/aistudio/Smooth_Red_Wavy_Ribbon_4f07715a.png" 
-          alt="" 
-          className="w-full h-full object-fill opacity-75"
+        <img
+          src="/assets/aistudio/Smooth_Red_Wavy_Ribbon_4f07715a.png"
+          alt=""
+          className="w-full h-full object-cover object-[42%_center] sm:object-fill opacity-75"
         />
       </div>
 
@@ -413,18 +413,18 @@ export const UiUxDesignSection: React.FC = () => {
             RESPONSIVE RED HEADING & SEPARATING CORNERS (Protected Header Zone)
             "UI / UX" on left, "DESIGN" on right in portfolio RED (#D93632).
            ======================================================== */}
-        <div className="relative z-40 w-full pt-3 sm:pt-6 pb-1 sm:pb-2 flex items-center justify-center gap-2.5 sm:gap-4 md:gap-6 px-3 sm:px-8 md:px-12 shrink-0">
+        <div className="relative z-40 w-full pt-[68px] sm:pt-6 pb-1 sm:pb-2 flex items-center justify-center gap-2.5 sm:gap-4 md:gap-6 px-3 sm:px-8 md:px-12 shrink-0">
           {/* STICKERS FRAMING THE HEADING (Desktop only) */}
           <div className="absolute left-2 sm:left-4 md:left-8 lg:left-12 xl:left-20 top-1/2 -translate-y-1/2 hidden sm:block pointer-events-auto" title="Figma 3D Holographic Sticker">
-            <FigmaSticker 
-              className="w-44 h-44 md:w-56 md:h-56 lg:w-64 lg:h-64 xl:w-72 xl:h-72" 
+            <FigmaSticker
+              className="w-44 h-44 md:w-56 md:h-56 lg:w-64 lg:h-64 xl:w-72 xl:h-72"
               style={{ height: '501px', width: '200px', marginTop: '915px', marginLeft: '-252px' }}
             />
           </div>
-          
+
           <div className="absolute right-2 sm:right-4 md:right-8 lg:right-12 xl:right-20 top-1/2 -translate-y-1/2 hidden sm:block pointer-events-auto" title="Stitch 2.0 3D Holographic Sticker">
-            <StitchSticker 
-              className="w-44 h-44 md:w-56 md:h-56 lg:w-64 lg:h-64 xl:w-72 xl:h-72" 
+            <StitchSticker
+              className="w-44 h-44 md:w-56 md:h-56 lg:w-64 lg:h-64 xl:w-72 xl:h-72"
               style={{ height: '501px', width: '200px', paddingBottom: '0px', marginTop: '361px', marginRight: '-250px' }}
             />
           </div>
@@ -454,12 +454,6 @@ export const UiUxDesignSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile Stickers (Repositioned for vertical flow) */}
-        <div className="flex sm:hidden w-full items-center justify-between px-5 mt-0.5 mb-1.5 z-40 shrink-0">
-          <FigmaSticker className="w-10 h-10 xs:w-12 xs:h-12" />
-          <StitchSticker className="w-10 h-10 xs:w-12 xs:h-12" />
-        </div>
-
         {/* ========================================================
             CARD STACK SHOWCASE
             Layered stacking animation linked to scroll progress
@@ -467,7 +461,7 @@ export const UiUxDesignSection: React.FC = () => {
         <div className="relative w-full max-w-3xl lg:max-w-4xl mx-auto flex-1 z-20 flex items-center justify-center overflow-visible px-1 sm:px-0">
           <div
             ref={projectsContainerRef}
-            className="relative w-full max-w-3xl lg:max-w-4xl h-[330px] sm:h-[320px] md:h-[330px] lg:h-[340px]"
+            className="relative w-full max-w-3xl lg:max-w-4xl h-[410px] sm:h-[320px] md:h-[330px] lg:h-[340px]"
           >
             {UI_UX_PROJECTS.map((project, idx) => (
               <div
@@ -476,133 +470,133 @@ export const UiUxDesignSection: React.FC = () => {
                   projectRowRefs.current[idx] = el;
                 }}
                 onClick={() => setActiveModalProject(project)}
-                className="group absolute top-0 left-0 w-full will-change-transform flex flex-col md:flex-row items-stretch gap-2.5 sm:gap-5 md:gap-6 p-2.5 sm:p-5 md:pl-24 bg-[#F9F8F3] hover:bg-[#FFFFFF] border border-[#D4CFC3]/80 hover:border-[#D93632]/50 rounded-lg shadow-[0_12px_36px_rgba(0,0,0,0.10),0_2px_6px_rgba(0,0,0,0.06)] hover:shadow-[0_18px_44px_rgba(0,0,0,0.15)] transition-colors duration-300 cursor-pointer"
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => e.key === "Enter" && setActiveModalProject(project)}
-                  aria-label={`View ${project.title} details`}
-                >
-                  {/* 
+                className="group absolute top-0 left-0 w-full will-change-transform flex flex-col md:flex-row items-stretch gap-3 sm:gap-5 md:gap-6 p-3.5 sm:p-5 md:pl-24 bg-[#F9F8F3] hover:bg-[#FFFFFF] border border-[#D4CFC3]/80 hover:border-[#D93632]/50 rounded-lg shadow-[0_12px_36px_rgba(0,0,0,0.10),0_2px_6px_rgba(0,0,0,0.06)] hover:shadow-[0_18px_44px_rgba(0,0,0,0.15)] transition-colors duration-300 cursor-pointer"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => e.key === "Enter" && setActiveModalProject(project)}
+                aria-label={`View ${project.title} details`}
+              >
+                {/* 
                     NUMBERED RED/ORANGE MARKER (Anchored clearly to the LEFT of the line)
                     Positioned with clear whitespace gap prevents overlap or touching.
                   */}
-                  <div
-                    ref={(el) => {
-                      markerRefs.current[idx] = el;
-                    }}
-                    className="absolute left-2.5 sm:left-4 md:left-5 top-2 sm:top-3 md:top-3.5 z-20 flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-sm bg-[#D93632] text-white font-mono font-bold text-[10px] sm:text-xs tracking-wider shadow-md select-none border border-white/40"
-                  >
-                    {project.number}
-                  </div>
+                <div
+                  ref={(el) => {
+                    markerRefs.current[idx] = el;
+                  }}
+                  className="absolute left-2.5 sm:left-4 md:left-5 top-2 sm:top-3 md:top-3.5 z-20 flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-sm bg-[#D93632] text-white font-mono font-bold text-[10px] sm:text-xs tracking-wider shadow-md select-none border border-white/40"
+                >
+                  {project.number}
+                </div>
 
-                  {/* PROJECT VISUAL PLACEHOLDER CONTAINER (Left column on desktop) */}
-                  <div className="w-full md:w-[46%] lg:w-[48%] shrink-0">
-                    <div
-                      className={`relative w-full ${project.aspectRatio} max-h-[110px] xs:max-h-[125px] sm:max-h-[180px] md:max-h-[200px] bg-[#EFECE4] border border-[#D4CFC3] rounded-sm overflow-hidden flex flex-col items-center justify-center p-2 sm:p-3 text-center group-hover:border-[#D93632]/40 transition-colors duration-300`}
-                    >
-                      {project.id === "verde" ? (
-                        <div className="absolute inset-0 w-full h-full bg-[#EFECE4] overflow-hidden flex items-center justify-center">
-                          <img
-                            src="/assets/aistudio/hero_home_36dde101.png"
-                            alt="VERDE Hero Home"
-                            className="w-full h-full object-cover object-center"
-                          />
-                        </div>
-                      ) : project.id === "pcrc" ? (
-                        <div className="absolute inset-0 w-full h-full bg-[#EFECE4] overflow-hidden flex items-center justify-center">
-                          <video
-                            src="/assets/aistudio/Recording_2026-11-06_215112_5b1f5ec8.mp4"
-                            autoPlay
-                            muted
-                            playsInline
-                            onTimeUpdate={(e) => {
-                              const vid = e.currentTarget;
-                              if (vid.currentTime >= 6) {
-                                vid.currentTime = 0;
-                              }
-                            }}
-                            className="w-full h-full object-contain object-center pointer-events-none"
-                          />
-                        </div>
-                      ) : project.id === "foodela" ? (
-                        <div className="absolute inset-0 w-full h-full bg-[#EFECE4] overflow-hidden flex items-center justify-center">
-                          <img
-                            src="/assets/aistudio/d5ab3011-f9c0-45d9-9092-68729c0857d5_b7377a80.jpg"
-                            alt="Foodela Preview"
-                            className="w-full h-full object-cover object-center"
-                          />
-                        </div>
-                      ) : (
-                        <>
-                          {/* Subtle grid background inside placeholder */}
-                          <div
-                            className="absolute inset-0 pointer-events-none opacity-40"
-                            style={{
-                              backgroundImage: `
+                {/* PROJECT VISUAL PLACEHOLDER CONTAINER (Left column on desktop) */}
+                <div className="w-full md:w-[46%] lg:w-[48%] shrink-0">
+                  <div
+                    className={`relative w-full ${project.aspectRatio} max-h-[165px] xs:max-h-[180px] sm:max-h-[180px] md:max-h-[200px] bg-[#EFECE4] border border-[#D4CFC3] rounded-sm overflow-hidden flex flex-col items-center justify-center p-0 sm:p-3 text-center group-hover:border-[#D93632]/40 transition-colors duration-300`}
+                  >
+                    {project.id === "verde" ? (
+                      <div className="absolute inset-0 w-full h-full bg-[#EFECE4] overflow-hidden flex items-center justify-center">
+                        <img
+                          src="/assets/aistudio/hero_home_36dde101.png"
+                          alt="VERDE Hero Home"
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </div>
+                    ) : project.id === "pcrc" ? (
+                      <div className="absolute inset-0 w-full h-full bg-[#EFECE4] overflow-hidden flex items-center justify-center">
+                        <video
+                          src="/assets/aistudio/Recording_2026-11-06_215112_5b1f5ec8.mp4"
+                          autoPlay
+                          muted
+                          playsInline
+                          onTimeUpdate={(e) => {
+                            const vid = e.currentTarget;
+                            if (vid.currentTime >= 6) {
+                              vid.currentTime = 0;
+                            }
+                          }}
+                          className="w-full h-full object-contain object-center pointer-events-none"
+                        />
+                      </div>
+                    ) : project.id === "foodela" ? (
+                      <div className="absolute inset-0 w-full h-full bg-[#EFECE4] overflow-hidden flex items-center justify-center">
+                        <img
+                          src="/assets/aistudio/d5ab3011-f9c0-45d9-9092-68729c0857d5_b7377a80.jpg"
+                          alt="Foodela Preview"
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </div>
+                    ) : (
+                      <>
+                        {/* Subtle grid background inside placeholder */}
+                        <div
+                          className="absolute inset-0 pointer-events-none opacity-40"
+                          style={{
+                            backgroundImage: `
                                 linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
                                 linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px)
                               `,
-                              backgroundSize: "18px 18px",
-                            }}
-                          />
+                            backgroundSize: "18px 18px",
+                          }}
+                        />
 
-                          {/* Corner registration marks */}
-                          <div className="absolute top-2 left-2 w-2 h-2 border-t border-l border-zinc-400/60" />
-                          <div className="absolute top-2 right-2 w-2 h-2 border-t border-r border-zinc-400/60" />
-                          <div className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-zinc-400/60" />
-                          <div className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-zinc-400/60" />
+                        {/* Corner registration marks */}
+                        <div className="absolute top-2 left-2 w-2 h-2 border-t border-l border-zinc-400/60" />
+                        <div className="absolute top-2 right-2 w-2 h-2 border-t border-r border-zinc-400/60" />
+                        <div className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-zinc-400/60" />
+                        <div className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-zinc-400/60" />
 
-                          {/* Placeholder Icon & Typography */}
-                          <div className="relative z-10 flex flex-col items-center gap-1.5 text-zinc-500 group-hover:text-[#D93632] transition-colors duration-300">
-                            <Layout className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.5]" />
-                            <span className="font-mono text-[9px] sm:text-[10px] font-semibold tracking-widest uppercase">
-                              {project.placeholderLabel}
-                            </span>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* PROJECT METADATA & CONTENT (Right column on desktop) */}
-                  <div className={`w-full md:w-[54%] lg:w-[52%] flex flex-col justify-between py-0.5 ${project.id === 'foodela' ? 'items-center text-center' : ''}`}>
-                    <div className={`${project.id === 'foodela' ? 'items-center' : ''}`}>
-                      {/* Category Label */}
-                      <div className={`flex items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1 text-[9px] sm:text-[11px] font-mono font-semibold tracking-wider text-[#D93632] uppercase ${project.id === 'foodela' ? 'justify-center' : ''}`}>
-                        <span>{project.category}</span>
-                      </div>
-
-                      {/* Project Title */}
-                      <h3 className="font-display font-bold text-[13px] xs:text-sm sm:text-lg md:text-xl text-[#121212] group-hover:text-[#D93632] transition-colors duration-300 leading-tight sm:leading-snug mb-0.5 sm:mb-1 line-clamp-1 sm:line-clamp-2">
-                        {project.title}
-                      </h3>
-
-                      {/* Short Description */}
-                      <p className="text-[10px] xs:text-[11px] sm:text-xs text-zinc-600 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-3 mb-1 sm:mb-2.5">
-                        {project.description}
-                      </p>
-                    </div>
-
-                    {/* Key Deliverables Metadata */}
-                    <div className={`pt-1 sm:pt-2 border-t border-[#D4CFC3]/50 flex items-center justify-between gap-1.5 sm:gap-2 ${project.id === 'foodela' ? 'justify-center' : ''}`}>
-                      <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[9px] xs:text-[9.5px] sm:text-[11px] font-mono text-zinc-500 ${project.id === 'foodela' ? 'justify-center' : ''}`}>
-                        {project.deliverables.slice(0, 2).map((deliv, i) => (
-                          <React.Fragment key={deliv}>
-                            {i > 0 && <span aria-hidden="true" className="text-zinc-400">·</span>}
-                            <span>{deliv}</span>
-                          </React.Fragment>
-                        ))}
-                      </div>
-
-                      {/* Explore CTA */}
-                      <span className="inline-flex items-center gap-0.5 sm:gap-1 text-[10.5px] sm:text-xs font-mono font-bold tracking-wider text-[#D93632] group-hover:translate-x-1 transition-transform duration-300 uppercase shrink-0">
-                        <span>View</span>
-                        <ArrowRight className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
-                      </span>
-                    </div>
+                        {/* Placeholder Icon & Typography */}
+                        <div className="relative z-10 flex flex-col items-center gap-1.5 text-zinc-500 group-hover:text-[#D93632] transition-colors duration-300">
+                          <Layout className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.5]" />
+                          <span className="font-mono text-[9px] sm:text-[10px] font-semibold tracking-widest uppercase">
+                            {project.placeholderLabel}
+                          </span>
+                        </div>
+                      </>
+                    )}
                   </div>
                 </div>
-              ))}
+
+                {/* PROJECT METADATA & CONTENT (Right column on desktop) */}
+                <div className={`w-full md:w-[54%] lg:w-[52%] flex flex-col justify-between py-0.5 ${project.id === 'foodela' ? 'items-center text-center' : ''}`}>
+                  <div className={`${project.id === 'foodela' ? 'items-center' : ''}`}>
+                    {/* Category Label */}
+                    <div className={`flex items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1 text-[9px] sm:text-[11px] font-mono font-semibold tracking-wider text-[#D93632] uppercase ${project.id === 'foodela' ? 'justify-center' : ''}`}>
+                      <span>{project.category}</span>
+                    </div>
+
+                    {/* Project Title */}
+                    <h3 className="font-display font-bold text-[15px] sm:text-lg md:text-xl text-[#121212] group-hover:text-[#D93632] transition-colors duration-300 leading-snug mb-1 sm:line-clamp-2">
+                      {project.title}
+                    </h3>
+
+                    {/* Short Description */}
+                    <p className="text-[11.5px] sm:text-xs text-zinc-600 leading-relaxed line-clamp-3 mb-2 sm:mb-2.5">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  {/* Key Deliverables Metadata */}
+                  <div className={`pt-1 sm:pt-2 border-t border-[#D4CFC3]/50 flex items-center justify-between gap-1.5 sm:gap-2 ${project.id === 'foodela' ? 'justify-center' : ''}`}>
+                    <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[9px] xs:text-[9.5px] sm:text-[11px] font-mono text-zinc-500 ${project.id === 'foodela' ? 'justify-center' : ''}`}>
+                      {project.deliverables.slice(0, 2).map((deliv, i) => (
+                        <React.Fragment key={deliv}>
+                          {i > 0 && <span aria-hidden="true" className="text-zinc-400">·</span>}
+                          <span>{deliv}</span>
+                        </React.Fragment>
+                      ))}
+                    </div>
+
+                    {/* Explore CTA */}
+                    <span className="inline-flex items-center gap-0.5 sm:gap-1 text-[10.5px] sm:text-xs font-mono font-bold tracking-wider text-[#D93632] group-hover:translate-x-1 transition-transform duration-300 uppercase shrink-0">
+                      <span>View</span>
+                      <ArrowRight className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

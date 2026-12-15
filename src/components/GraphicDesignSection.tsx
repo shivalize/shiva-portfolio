@@ -546,7 +546,7 @@ export const GraphicDesignSection: React.FC<GraphicDesignSectionProps> = ({
                           ? "max-h-[52vh] sm:max-h-[58vh] md:max-h-[62vh] max-w-[85vw] sm:max-w-[760px] md:max-w-[840px]"
                           : "max-h-[64vh] sm:max-h-[68vh] md:max-h-[72vh] max-w-[85vw]"
                       }`}
-                      loading={idx === 0 ? "eager" : "lazy"}
+                      loading="eager"
                     />
 
                     {/* Fine-Grain Film Texture Overlay */}
