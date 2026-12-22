@@ -245,7 +245,7 @@ export const AboutSection: React.FC = () => {
               </div>
               <div className="flex flex-col items-start sm:items-end shrink-0 gap-1 pt-1 sm:pt-0 border-t sm:border-t-0 border-zinc-100">
                 <a
-                  href="/assets/aistudio/Shiva_M_UX_UI_Designer_Resume.pdf"
+                  href="/assets/aistudio/M_Shiva_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
@@ -400,7 +400,7 @@ export const AboutSection: React.FC = () => {
                     </div>
                     <div className="flex flex-col items-end shrink-0 gap-1.5">
                       <a
-                        href="/assets/aistudio/Shiva_M_UX_UI_Designer_Resume.pdf"
+                        href="/assets/aistudio/M_Shiva_Resume.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 font-mono text-xs sm:text-sm font-bold text-[#E53935] hover:text-[#c53030] transition-colors py-1.5 px-3 rounded bg-[#E53935]/5 hover:bg-[#E53935]/10 cursor-pointer"
